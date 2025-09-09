@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes Vue</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.global.min.js">
+    </script>
+</head>
+<body>
+    
+    <input type="text" placeholder="Digite aqui" id="lista">
+    <button id="btnadd">Adiciona</button>
+
+    <div id="app">
+        <div v-for = "(image, index) in images" :key="index">
+            <my-image v-bind:src="image.src" />
+        </div>
+    </div>
+
+    <script type="module">
+        import MyImage from './MyImage.js';
+        let app =  Vue.createApp({
+            data(){
+                return {
+                    images: [
+                        {src: 'image1.jpg', alt: 'Image 1'},
+                        {src: 'image2.jpg', alt: 'Image 2'},
+                        {src: 'image3.jpg', alt: 'Image 3'}
+                    ],
+                }
+            }
+
+            });
+            app.component('my-image', MyImage);
+            app.mount('#app');
+    </script>
+</body>
+</html>
